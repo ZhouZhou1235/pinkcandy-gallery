@@ -8,6 +8,7 @@ export const GArea = {
     titleURL: '/images/title.png',
     image404URL: '/images/image404.png',
     gradingPlaceholder: '/images/gradingPlaceholder.png',
+    loginPageURL: '/images/loginPage.png',
     defaultShowNum: 12,
     defaultGetNum: 20,
 }

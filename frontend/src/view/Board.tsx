@@ -16,16 +16,63 @@ export function Board() {
         getRequest(urls.getBoradMessages + `?num=${GArea.defaultShowNum}&begin=${begin}`).then(data => {
             if (typeof data == 'object') {
                 let boardMessages: any[] = data;
-                let theBoardItems = boardMessages.map(item => (
-                    <div className="list-group-item" key={item.id}>
-                        <Link to={'/user/' + item.username} className="text-decoration-none">
-                            <strong>{item.name?item.name:item.username}</strong>
-                        </Link>
-                        <span className="ms-2">{item.content}</span>
-                        <br />
-                        <small className="text-muted">{toNormalDate(item.time)}</small>
-                    </div>
-                ));
+                let theBoardItems = boardMessages.map(item => {
+                    const displayName = item.name ? item.name : item.username;
+                    return (
+                        <div className="col-12 col-md-6" key={item.id}>
+                            <div
+                                className="h-100 rounded-2 position-relative"
+                                style={{
+                                    background: "#fff9c4",
+                                    padding: "1.1rem 1rem 0.9rem",
+                                    boxShadow: "2px 3px 10px rgba(0,0,0,0.08)",
+                                    transition: "transform 0.15s ease, box-shadow 0.15s ease",
+                                }}
+                                onMouseEnter={e => {
+                                    const el = e.currentTarget as HTMLDivElement;
+                                    el.style.transform = "translateY(-2px)";
+                                    el.style.boxShadow = "3px 6px 18px rgba(0,0,0,0.12)";
+                                }}
+                                onMouseLeave={e => {
+                                    const el = e.currentTarget as HTMLDivElement;
+                                    el.style.transform = "translateY(0)";
+                                    el.style.boxShadow = "2px 3px 10px rgba(0,0,0,0.08)";
+                                }}
+                            >
+                                <div
+                                    className="position-absolute top-0 start-0 w-100 rounded-top-2"
+                                    style={{ height: 4, background: "#f9d976" }}
+                                />
+                                <div className="d-flex flex-wrap align-items-baseline gap-2 mb-1">
+                                    <Link
+                                        to={'/user/' + item.username}
+                                        className="text-decoration-none fw-semibold text-dark small"
+                                    >
+                                        {displayName}
+                                    </Link>
+                                    <small className="text-muted" style={{ fontSize: "0.7rem" }}>
+                                        {toNormalDate(item.time)}
+                                    </small>
+                                </div>
+                                <p
+                                    className="mb-0 text-dark"
+                                    style={{
+                                        whiteSpace: "pre-wrap",
+                                        lineHeight: 1.5,
+                                        fontSize: "0.88rem",
+                                        display: "-webkit-box",
+                                        WebkitLineClamp: 4,
+                                        WebkitBoxOrient: "vertical",
+                                        overflow: "hidden",
+                                        opacity: 0.82,
+                                    }}
+                                >
+                                    {item.content}
+                                </p>
+                            </div>
+                        </div>
+                    );
+                });
                 setBoardItems(theBoardItems);
             }
         });
@@ -102,15 +149,13 @@ export function Board() {
     }, []);
 
     return (
-        <div className="container py-4">
-            <div className="card border-0 shadow-sm">
-                <div className="card-body p-0">
-                    <div className="list-group list-group-flush">
-                        {boardItems.length > 0 ? boardItems : (
-                            <div className="list-group-item text-center text-muted">暂无留言</div>
-                        )}
+        <div className="container py-3 py-md-4">
+            <div className="row g-3">
+                {boardItems.length > 0 ? boardItems : (
+                    <div className="col-12">
+                        <div className="list-group-item text-center text-muted">暂无留言</div>
                     </div>
-                </div>
+                )}
             </div>
             {renderPagination()}
         </div>

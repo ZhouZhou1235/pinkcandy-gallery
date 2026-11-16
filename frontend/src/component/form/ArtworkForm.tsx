@@ -128,9 +128,9 @@ export function ArtworkForm() {
             <div className="col-md-6 p-2">
                 <div className="alert alert-info small">
                     上传须知：<br />
-                    只能由作者或经过作者授权上传。<br />
-                    至少上传图片、填写标题和选择分级，图片仅支持png、jpg、gif格式，超过10M的图片可能导致失败。输入标签有利于搜索。<br />
-                    作品上传后需等待审核，完成方可展示。<br />
+                    1. 只能由作者或经过作者授权上传。<br />
+                    2. 至少上传图片（仅支持png、jpg、gif格式，大小不超过10M）、填写标题和选择分级，输入标签有利于搜索。<br />
+                    3. 作品上传后需等待审核，完成方可展示。<br />
                 </div>
 
                 <div className="mb-3">
