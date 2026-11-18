@@ -17,15 +17,14 @@ return [
     ],
 
     'database' => [
-        'mysql' => [
-            'host' => 'localhost',
-            'port' => 3306,
-            'database' => 'pinkcandy_gallery',
-            'username' => 'root',
-            'password' => '123456',
-            'charset' => 'utf8mb4',
-            'collation' => 'utf8mb4_unicode_ci',
+        'sqlite' => [
+            'database' => __DIR__ . '/../storage/database.sqlite',
+            'schema' => __DIR__ . '/../database/schema.sqlite.sql',
             'prefix' => '',
+            'foreign_key_constraints' => true,
+            'busy_timeout' => 5000,
+            'journal_mode' => 'WAL',
+            'synchronous' => 'NORMAL',
         ],
     ],
 

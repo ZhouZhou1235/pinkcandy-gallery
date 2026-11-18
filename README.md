@@ -11,19 +11,20 @@
 ## 描述
 幻想动物画廊是周周开发的毛茸茸主题艺术图站，用于和好友分享作品。<br />
 本网站为周周在校学习计算机技术而编写的代表作，欢迎交流学习。<br />
-技术栈：TypeScript, JavaScript, PHP, React, Slim, MySQL<br />
+技术栈：TypeScript, JavaScript, PHP, React, Slim, SQLite<br />
 
 
 ## 开发
-准备开发环境：node.js运行时, php环境, mysql数据库<br />
+准备开发环境：node.js运行时, php环境<br />
 配置 `frontend/src/code/config.ts`<br />
 配置 `backend/config/config.php`<br />
 分别启动后端和前端服务<br />
+首次运行会自动创建数据库，也可手动用 backend/database/init.php 创建。<br />
 参考命令：<br>
 ```bash
-mysql -u username -p pinkcandy_gallery < pinkcandy_gallery.sql
 cd path/to/backend
 composer install
+php database/init.php
 php -S localhost:8082
 cd path/to/frontend
 npm install
